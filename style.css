@@ -86,7 +86,7 @@ h2{font:800 clamp(31px,3.15vw,52px)/1.18 var(--display);letter-spacing:-.03em;te
 h3{font:700 clamp(25px,2.1vw,36px)/1.15 var(--label);letter-spacing:.01em}
 .section p:not(.eyebrow),footer details{color:var(--muted)}
 .section strong{color:var(--paper);font-weight:600}
-.films{display:grid;gap:clamp(21px,2.5vw,42px);grid-template-columns:repeat(3,1fr)}
+.films{display:grid;gap:clamp(21px,2vw,36px);grid-template-columns:repeat(4,minmax(0,1fr))}
 .film{display:block}
 .thumbnail{position:relative;overflow:hidden;isolation:isolate;background:#0c1c2b;aspect-ratio:16/9;border:1px solid #293947}
 .thumbnail img{height:100%;object-fit:cover;transition:transform .45s}
@@ -96,7 +96,7 @@ h3{font:700 clamp(25px,2.1vw,36px)/1.15 var(--label);letter-spacing:.01em}
 .play{left:50%;top:50%;transform:translate(-50%,-50%);width:65px;height:65px;border-color:white;background:#05111bbd}
 .play svg{width:27px;height:27px}
 time{bottom:14px;right:15px;background:#020813eb;padding:4px 9px;font-size:14px}
-.film h3{margin:22px 0 5px;display:flex;gap:12px;align-items:center}
+.film h3{margin:18px 0 5px;display:flex;gap:10px;align-items:center;font-size:clamp(22px,1.7vw,27px)}
 .film h3 small{font:400 14px/1 var(--mono);color:var(--cyan);border:1px solid #3e5e78;padding:4px 8px}
 .film:first-child h3 small{color:var(--amber);border-color:#78552b}
 .campaign-intro{margin:-12px 0 32px;max-width:70ch}
@@ -106,7 +106,7 @@ time{bottom:14px;right:15px;background:#020813eb;padding:4px 9px;font-size:14px}
 .band{background:#0a1421;border-block:1px solid #213341}
 .missions,.flight-guide,.release{display:grid;gap:clamp(32px,6vw,86px);grid-template-columns:1fr 1.42fr}
 .missions{gap:clamp(24px,4vw,65px);align-items:stretch;grid-template-columns:1fr 1.86fr}
-#mission-list{display:grid;grid-template-rows:repeat(6,1fr)}
+#mission-list{display:grid;grid-auto-rows:1fr}
 #mission-list button{position:relative;display:flex;align-items:center;text-align:left;border-bottom:1px solid #2a3d51;color:#b1c6da;gap:clamp(14px,1.6vw,28px);font:700 clamp(18px,1.55vw,25px)/1.15 var(--label);padding:14px 14px 14px 21px}
 #mission-list span{font:400 16px var(--mono);color:#89a0b6}
 #mission-list button:hover{color:white;background:#101f31}
@@ -117,7 +117,7 @@ time{bottom:14px;right:15px;background:#020813eb;padding:4px 9px;font-size:14px}
 .enhanced .mission-panels{grid-column:2}
 article{position:relative;overflow:hidden;border:1px solid var(--rule);background:var(--night)}
 article+article{margin-top:25px}
-.enhanced article{height:100%;margin-top:0}
+.enhanced article{height:100%;margin-top:0;scroll-margin-top:72px}
 article img{width:100%;height:100%;max-height:min(510px,42vw);object-fit:cover;object-position:50% 42%}
 article div{position:absolute;bottom:0;inset-inline:0;padding:80px clamp(22px,2.5vw,40px) 28px;background:linear-gradient(180deg,transparent,#020919d9 52%,#030c19)}
 article p{max-width:59ch;margin-top:5px;line-height:1.5;font-size:16px}
@@ -157,6 +157,10 @@ dialog::backdrop{background:#020710eb}
 #direct{display:inline-block;margin:12px 0;font-size:14px}
 @media(min-width:1750px) and (min-aspect-ratio:2/1){
   .hero{min-height:min(50vw,1200px)}
+}
+@media(max-width:1310px){
+  .films{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 4vw}
+  .film h3{font-size:clamp(22px,2.3vw,27px)}
 }
 @media(max-width:1100px){
   :root{--wrap:90%}
@@ -229,7 +233,7 @@ dialog::backdrop{background:#020710eb}
   .film h3{margin:15px 0 5px}
   .note{font-size:13px}
   .missions{display:block}
-  #mission-list{display:flex;justify-content:space-between;gap:4px;margin-bottom:16px}
+  #mission-list{display:flex;justify-content:space-between;gap:clamp(0px,calc(10vw - 34px),4px);margin-bottom:16px}
   #mission-list button{display:block;flex:1;text-align:center;padding:0 4px;font-size:0;height:45px}
   #mission-list button[aria-selected=true]{box-shadow:inset 0 -3px var(--amber);background:#ffb14918}
   #mission-list button[aria-selected=true]::after{display:none}

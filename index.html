@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://spacesnotabs.github.io/periapsis-alpha/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Periapsis II | Defend Earth from orbit">
-  <meta property="og:description" content="Switch from fighter to cruiser turret in the middle of a dogfight. Play the free Windows alpha.">
+  <meta property="og:description" content="Fly seven missions over Earth, including Operation Blackout. Play the free Windows alpha.">
   <meta property="og:image" content="https://spacesnotabs.github.io/periapsis-alpha/assets/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -63,13 +63,13 @@
         <video id="flyby" class="orbit" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/orbit.mp4"></video>
       </div>
       <div class="wrap hero-info">
-        <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Windows alpha <span class="version">2.7.0</span></p>
+        <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Windows alpha <span class="version">2.8.0</span></p>
         <h1 id="game-name">Periapsis <b>II</b></h1>
         <p class="tag">Defend Earth from orbit.</p>
         <p class="intro">Fly a fighter, jump into a cruiser turret and take the battle inside an alien carrier in this single-player arcade space shooter.</p>
         <div class="actions">
           <a class="btn primary" href="#download"><svg class="icon" aria-hidden="true"><use href="#windows"/></svg>Download alpha</a>
-          <a class="btn secondary film-link" href="assets/alpha.mp4" data-name="Alpha flight"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Watch gameplay</a>
+          <a class="btn secondary film-link" href="assets/blackout.mp4" data-name="Operation Blackout"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Watch gameplay</a>
         </div>
         <p class="platform">Free <span></span>Windows x64 <span></span>Offline play</p>
       </div>
@@ -86,6 +86,15 @@
       <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Gameplay</p>
       <h2 id="clips-heading">From the cockpit</h2>
       <div class="films">
+        <a class="film film-link" href="assets/blackout.mp4" data-name="Operation Blackout" aria-label="Play Operation Blackout, 36 seconds">
+          <div class="thumbnail">
+            <img width="960" height="540" src="assets/blackout.jpg" loading="lazy" alt="A battle over the night side of Earth.">
+            <span class="play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+            <time datetime="PT36S">00:36</time>
+          </div>
+          <h3>Operation Blackout <small>2.8</small></h3>
+          <p>Fight through a night raid to keep Earth’s orbital grid online.</p>
+        </a>
         <a class="film film-link" href="assets/alpha.mp4" data-name="Alpha flight" aria-label="Play Alpha flight, 32 seconds">
           <div class="thumbnail">
             <img width="960" height="540" src="assets/alpha.jpg" loading="lazy" alt="The opening battle of the campaign.">
@@ -120,7 +129,7 @@
     <section id="campaign" aria-labelledby="campaign-heading" class="section band">
       <div class="wrap">
         <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Campaign</p>
-        <h2 id="campaign-heading">Six missions over Earth</h2>
+        <h2 id="campaign-heading">Seven missions over Earth</h2>
         <p class="campaign-intro">Choose <strong>Start Campaign</strong> to fly from First Light through Breach Run, or jump to any chapter with <strong>Mission Select</strong>.</p>
         <div class="missions">
           <div id="mission-list" aria-label="Select a mission" hidden></div>
@@ -130,7 +139,8 @@
             <article id="mission-3"><img width="1152" height="720" src="assets/mission-3.webp" loading="lazy" alt="Two Sentinel frigates guarding a field of magenta mines."><div><h3>Siegebreaker</h3><p>Thread the minefield and break the frigate blockade. Watch for the magenta pulse of a void mine.</p></div></article>
             <article id="mission-4"><img width="1152" height="720" src="assets/mission-4.webp" loading="lazy" alt="The Crown and its escort high over Earth."><div><h3>Fall of the Crown</h3><p>Cut through the royal guard and bring down the Crown. When its shield drops, go for the glowing reactor.</p></div></article>
             <article id="mission-5"><img width="1152" height="720" src="assets/mission-5.webp" loading="lazy" alt="The twin launch bays of the Censer."><div><h3>Operation Skyfall</h3><p>The Censer is firing into the atmosphere. Follow the next missile’s path on the tactical map and intercept it before impact.</p></div></article>
-            <article id="mission-6"><img width="1152" height="720" src="assets/mission-6.webp" loading="lazy" alt="Rows of alien fighters on the hangar deck."><div><h3>Breach Run</h3><p>Enter Leviathan through recovery bay 03. Dodge departing fighters, destroy the launch core and escape through bay 04.</p></div></article>
+            <article id="mission-6"><img width="1152" height="720" src="assets/night.webp" loading="lazy" alt="The orbital grid above Earth at night."><div><h3>Operation Blackout</h3><p>Protect at least two of the three repair crews until the grid fires. Use Vigil to hit two bombers at once, or fly Echo within 950 m of a crew to repair its ship.</p></div></article>
+            <article id="mission-7"><img width="1152" height="720" src="assets/mission-6.webp" loading="lazy" alt="Rows of alien fighters on the hangar deck."><div><h3>Breach Run</h3><p>Enter Leviathan through recovery bay 03. Dodge departing fighters, destroy the launch core and escape through bay 04.</p></div></article>
           </div>
         </div>
       </div>
@@ -140,8 +150,9 @@
       <div>
         <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Controls</p>
         <h2 id="controls-heading">First flight</h2>
-        <p>Try Cadet for your first sortie. Your fighter cruises automatically. Hold pursuit to follow a target, then line up the shot. Watch for cyan markers. Friendly fire is on.</p>
-        <p>Open <strong>Fleet Command</strong> to see the battle in slow motion. Pick a ship, then press Enter or squeeze the trigger to take control. Your previous ship keeps fighting. Try Echo to repair Meridian or Vigil to hit two missiles in one burst.</p>
+        <p>Start with <strong>Flight School</strong> on the main menu. Seven optional drills let you practice speed control, targeting, lasers and torpedoes before you take over Vigil’s turret.</p>
+        <p>Try <strong>Cadet</strong> for your first sortie. Your fighter cruises automatically. Hold pursuit to follow a target. Watch for cyan markers. Friendly fire is on.</p>
+        <p>Open <strong>Fleet Command</strong> to slow the battle. Pick a ship and press Enter or squeeze the trigger to take control. Your previous ship keeps fighting.</p>
         <p>For a T.Flight HOTAS X or a separate USB throttle, open <strong>Settings → Stick &amp; throttle</strong> to calibrate the lever.</p>
       </div>
       <div class="bindings">
@@ -165,17 +176,17 @@
     <section id="download" class="section band" aria-labelledby="download-heading">
       <div class="wrap release">
         <div>
-          <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Alpha 2.7.0</p>
+          <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Alpha 2.8.0</p>
           <h2 id="download-heading">Get Periapsis II</h2>
           <p>Free for 64-bit Windows PCs with a Vulkan-capable graphics card. Single-player and offline. No sign-in required.</p>
-          <p>Run the installer for a Start menu shortcut, or extract the portable ZIP and open <strong>Skyfall.exe</strong>. The game contains fast motion and bright flashes.</p>
+          <p>Choose the installer for a Start menu shortcut or the ZIP for a portable copy. The game contains fast motion and bright flashes.</p>
           <p>This is a work in progress. <a href="https://github.com/spacesnotabs/periapsis-alpha/issues">Report a bug or suggest a change on GitHub</a>.</p>
         </div>
         <div class="packages">
-          <p class="notice"><strong>Unsigned alpha.</strong> Windows may show an unknown publisher warning. You can compare the file’s SHA-256 hash with the <a href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.7.0/SHA256SUMS.txt">published checksums</a> before opening it.</p>
-          <a class="btn primary" href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.7.0/Periapsis-Alpha-2.7.0-Setup.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download Windows installer <span>.EXE</span></a>
-          <a class="btn secondary" href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.7.0/Periapsis-Alpha-2.7.0-Windows.zip"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download portable build <span>.ZIP</span></a>
-          <p class="note">Using the ZIP? Extract the folder, then open <strong>Skyfall.exe</strong>.</p>
+          <p class="notice"><strong>Unsigned alpha.</strong> Windows may show an unknown publisher warning. You can compare the file’s SHA-256 hash with the <a href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.8.0/SHA256SUMS.txt">published checksums</a> before opening it.</p>
+          <a class="btn primary" href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.8.0/Periapsis-Alpha-2.8.0-Setup.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download Windows installer <span>.EXE</span></a>
+          <a class="btn secondary" href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.8.0/Periapsis-Alpha-2.8.0-Windows.zip"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download portable build <span>.ZIP</span></a>
+          <p class="note">Extract the entire ZIP before opening <strong>Skyfall.exe</strong>. Keep <strong>Skyfall.pck</strong> in the same folder as the executable.</p>
         </div>
       </div>
     </section>
@@ -184,7 +195,7 @@
   <footer class="wrap">
     <div class="footer-row">
       <a href="#top" class="brand" aria-label="Back to top"><svg aria-hidden="true"><use href="#crest"/></svg>Periapsis <b>II</b></a>
-      <a href="https://github.com/spacesnotabs/periapsis-alpha/releases/tag/v2.7.0">Release notes <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <a href="https://github.com/spacesnotabs/periapsis-alpha/releases/tag/v2.8.0">Release notes <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
       <a href="https://github.com/spacesnotabs/periapsis-alpha/issues">Feedback <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
     </div>
     <details>
@@ -198,7 +209,7 @@
   <dialog id="cinema" aria-labelledby="film-title">
     <div class="cinema-bar"><h2 id="film-title">Gameplay</h2><button aria-label="Close video" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
     <video id="player" controls playsinline preload="none"></video>
-    <div class="film-footer"><span>Scripted gameplay</span><a id="direct" href="assets/alpha.mp4">Open MP4 directly</a></div>
+    <div class="film-footer"><span>Scripted gameplay</span><a id="direct" href="assets/blackout.mp4">Open MP4 directly</a></div>
   </dialog>
 </body>
 </html>

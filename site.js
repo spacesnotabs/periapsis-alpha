@@ -156,5 +156,14 @@
   orientation();
   tabs.hidden = false;
   tabs.parentElement.classList.add('enhanced');
-  select(0);
+  // A link to a specific chapter should reveal that panel even when hidden.
+  function chapterFromHash() {
+    const index = panels.findIndex(panel => '#' + panel.id === location.hash);
+    if (index < 0) return false;
+    select(index);
+    tabs.parentElement.scrollIntoView({block: 'center', behavior: 'instant'});
+    return true;
+  }
+  window.addEventListener('hashchange', chapterFromHash);
+  if (!chapterFromHash()) select(0);
 })();
