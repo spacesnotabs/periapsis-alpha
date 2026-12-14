@@ -15,7 +15,7 @@
     @font-face { font-family: Orbitron; src: url("Orbitron.ttf"); font-weight: 400 900; font-display: swap }
     * { box-sizing: border-box }
     body { margin: 0; overflow: hidden; color: #f3f8ff; background: #020711; font: 16px/1.5 "Segoe UI", sans-serif }
-    canvas { display: block; outline: none; touch-action: none }
+    canvas { display: block; width: 100vw; height: 100vh; outline: none; touch-action: none }
     #boot { position: fixed; inset: 0; display: grid; align-content: center; padding: 6vw; overflow: auto;
       background: linear-gradient(90deg,#020811e8,#050d1b99 39%,transparent 80%),
         linear-gradient(0deg,#020811c9,transparent 38%), #030914 url("orbit.webp") 60% center / cover }
@@ -59,9 +59,140 @@
       <a href="https://spacesnotabs.github.io/periapsis-alpha/#download" target="_blank" rel="noopener">Windows edition</a>
     </footer>
   </main>
-  <script src="engine-b89e6d8c86080569.js"></script>
+  <script id="music-player">
+    // The single-threaded engine can stall while rendering. Decode the original
+    // Vorbis files asynchronously and let the audio device clock own both loops.
+    window.periapsisMusic = (() => {
+      let context, current, loading, wanted;
+      let levels = [0, 0];
+      function resume() {
+        if (context?.state === 'suspended') context.resume().catch(console.warn);
+      }
+      window.addEventListener('keydown', resume, true);
+      window.addEventListener('pointerdown', resume, true);
+
+      function mix(main, tension) {
+        levels = [main, tension];
+        current?.layers.forEach(({ gain }, i) => {
+          gain.gain.setTargetAtTime(levels[i], context.currentTime, 0.025);
+        });
+      }
+
+      function transition(key, buffers) {
+        const gate = context.createGain();
+        gate.gain.value = 0;
+        gate.connect(context.destination);
+        const layers = buffers.map((buffer, i) => {
+          const source = context.createBufferSource();
+          const gain = context.createGain();
+          gain.gain.value = levels[i];
+          source.buffer = buffer;
+          source.loop = true;
+          source.connect(gain).connect(gate);
+          return { source, gain };
+        });
+        // Give both layers exactly the same start time, including after a retry.
+        const now = context.currentTime;
+        const start = now + 0.03;
+        const end = start + 0.18;
+        gate.gain.setValueAtTime(0, start);
+        gate.gain.linearRampToValueAtTime(1, end);
+        for (const { source } of layers) source.start(start);
+        if (current) {
+          const previous = current.gate;
+          const volume = previous.gain.value;
+          previous.gain.cancelScheduledValues(now);
+          previous.gain.setValueAtTime(volume, start);
+          previous.gain.linearRampToValueAtTime(0, end);
+          for (const { source, gain } of current.layers) {
+            source.onended = () => {
+              source.disconnect();
+              gain.disconnect();
+              previous.disconnect();
+            };
+            source.stop(end);
+          }
+        }
+        current = { key, layers, gate };
+      }
+
+      async function decode(key, signal) {
+        for (const cache of ['default', 'reload']) {
+          try {
+            const response = await fetch('audio/' + key + '.ogg', { signal, cache });
+            if (!response.ok) throw new Error(key + ' HTTP ' + response.status);
+            const bytes = await response.arrayBuffer();
+            if (signal.aborted) return;
+            return await context.decodeAudioData(bytes);
+          } catch (error) {
+            if (signal.aborted || cache === 'reload') throw error;
+          }
+        }
+      }
+
+      async function load() {
+        // Never accumulate decoded tracks. A new selection cancels fetches and
+        // waits for any non-cancellable decode to settle before starting another.
+        while (wanted && wanted !== current?.key) {
+          const key = wanted;
+          loading = new AbortController();
+          const names = key === 'music' ? [key, 'tension'] : [key];
+          const results = await Promise.allSettled(names.map(name => decode(name, loading.signal)));
+          if (loading.signal.aborted) continue;
+          const failure = results.find(result => result.status === 'rejected');
+          if (failure) {
+            console.warn('Music unavailable', key, failure.reason);
+            if (!current && key !== 'menu') {
+              wanted = 'menu';
+              continue;
+            }
+            break; // Keep the previous track playing if the network fails.
+          }
+          transition(key, results.map(result => result.value));
+        }
+        loading = null;
+      }
+
+      function play(key) {
+        if (!context) context = new AudioContext({ sampleRate: 44100, latencyHint: 'playback' });
+        if (wanted === key) return;
+        wanted = key;
+        if (loading) loading.abort();
+        else load();
+      }
+
+      function close() {
+        wanted = null;
+        loading?.abort();
+        current = null;
+        window.removeEventListener('keydown', resume, true);
+        window.removeEventListener('pointerdown', resume, true);
+        context?.close();
+      }
+      return { play, mix, close };
+    })();
+  </script>
+  <script src="engine-0649be910c74d381.js"></script>
   <script>
     const canvas = document.getElementById('canvas');
+    // Scale the actual buffer so the canopy, HUD and composite share the 3D budget.
+    window.periapsisDisplay = (() => {
+      let limit = 1630;
+      function resize() {
+        const ratio = window.devicePixelRatio || 1;
+        const scale = Math.min(ratio, limit / Math.max(1, innerHeight));
+        const width = Math.max(1, Math.round(innerWidth * scale));
+        const height = Math.max(1, Math.round(innerHeight * scale));
+        if (canvas.width !== width) canvas.width = width;
+        if (canvas.height !== height) canvas.height = height;
+        // Compensate for Godot scaling pointer motion to drawing pixels.
+        return ratio / scale;
+      }
+      window.addEventListener('resize', resize);
+      document.addEventListener('fullscreenchange', resize);
+      resize();
+      return { setHeight(value) { limit = value; return resize(); } };
+    })();
     const boot = document.getElementById('boot');
     const statusText = document.getElementById('status');
     const percent = document.getElementById('percent');
@@ -92,7 +223,8 @@
         notice('Browser check failed', 'Unavailable features — ' + missing.join(', ') + '. Check graphics acceleration or try another browser.');
         return;
       }
-      const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":282672344,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+      canvas.getContext('webgl2', {alpha: false, antialias: false, powerPreference: 'high-performance'});
+      const engine = new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":270548488,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
       await engine.startGame({
         canvas,
         onProgress(current, total) {

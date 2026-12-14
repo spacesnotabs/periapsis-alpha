@@ -6,7 +6,9 @@ Atlantic Control goes silent. An evacuation ship calls for help. You, Echo and N
 
 ## Play in your browser
 
-[Play Periapsis II in your browser](https://spacesnotabs.github.io/periapsis-alpha/play/) on a desktop with WebGL 2, a keyboard and a mouse. The first load downloads about 117 MiB. All seven chapters are available without installing anything. Progress stays in your browser, separate from Windows saves.
+[Play Periapsis II in your browser](https://spacesnotabs.github.io/periapsis-alpha/play/) on a desktop with WebGL 2, a keyboard and a mouse. The first load downloads about 105 MiB to reach the menu. Music loads as you play. All seven chapters are available without installing anything. Progress stays in your browser, separate from Windows saves.
+
+Press **I** to see your frame rate. **Settings → Graphics → Auto** adjusts resolution as you fly. Choose **Performance** for a higher frame rate on slower computers.
 
 Choose **Flight School** to learn the controls or press **Enter** twice to launch First Light. Press **P** to pause or resume and **G** for fullscreen. The game contains fast motion and bright flashes.
 
