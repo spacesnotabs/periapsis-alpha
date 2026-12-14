@@ -172,12 +172,13 @@
       return { play, mix, close };
     })();
   </script>
-  <script src="engine-8526d30e6db36789.js"></script>
+  <script src="engine-a70a1c781eaa3cc0.js"></script>
   <script>
     const canvas = document.getElementById('canvas');
-    // Scale the actual buffer so the canopy, HUD and composite share the 3D budget.
+    // Keep instruments at display resolution up to the Ultra ceiling.
+    // Godot scales only the 3D world and canopy inside this canvas.
     window.periapsisDisplay = (() => {
-      let limit = 1630;
+      const limit = 1630;
       function resize() {
         const ratio = window.devicePixelRatio || 1;
         const scale = Math.min(ratio, limit / Math.max(1, innerHeight));
@@ -191,7 +192,7 @@
       window.addEventListener('resize', resize);
       document.addEventListener('fullscreenchange', resize);
       resize();
-      return { setHeight(value) { limit = value; return resize(); } };
+      return { resize };
     })();
     const boot = document.getElementById('boot');
     const statusText = document.getElementById('status');
@@ -224,7 +225,7 @@
         return;
       }
       canvas.getContext('webgl2', {alpha: false, antialias: false, powerPreference: 'high-performance'});
-      const engine = new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":270548488,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+      const engine = new Engine({"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":270554224,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
       await engine.startGame({
         canvas,
         onProgress(current, total) {
