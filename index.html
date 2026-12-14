@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060c15">
-  <title>Periapsis II · The Extinction Protocol — Free Windows space shooter</title>
-  <meta name="description" content="Fly with Echo and Nova in The Extinction Protocol, a seven-chapter campaign above Earth. Watch the Periapsis II trailer and download the free Windows alpha.">
+  <title>Periapsis II · The Extinction Protocol — Free space shooter for browser and Windows</title>
+  <meta name="description" content="Fly with Echo and Nova in The Extinction Protocol, a seven-chapter campaign above Earth. Play Periapsis II free in your desktop browser or download it for Windows.">
   <link rel="canonical" href="https://spacesnotabs.github.io/periapsis-alpha/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Periapsis II · The Extinction Protocol">
-  <meta property="og:description" content="Three pilots answer a distress call over the Atlantic. Fly the seven-chapter campaign in this free single-player space shooter for Windows.">
+  <meta property="og:description" content="Three pilots answer a distress call over the Atlantic. Play the seven-chapter campaign free in your desktop browser or download it for Windows.">
   <meta property="og:image" content="https://spacesnotabs.github.io/periapsis-alpha/assets/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/orbit.webp" as="image" fetchpriority="high">
   <link rel="preload" href="assets/Orbitron.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2.9.0">
+  <link rel="stylesheet" href="style.css?v=2.9.0-web1">
   <script src="site.js?v=2.9.0" defer></script>
 </head>
 <body id="top">
@@ -36,6 +36,7 @@
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></symbol>
     <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m1 4 9-1.3v8.4H1zm11-1.6L23 1v10.1H12zM1 13h9v8.3L1 20zm11 0h11v10l-11-1.5z"/></symbol>
+    <symbol id="browser" viewBox="0 0 24 24"><rect x="1" y="3" width="22" height="18" rx="2"/><path d="M1 8h22"/><path fill="currentColor" stroke="none" d="M9.5 10.5v8l7-4Z"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8"/></symbol>
     <symbol id="cross" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
   </svg>
@@ -63,15 +64,15 @@
         <video id="flyby" class="orbit" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/orbit.mp4"></video>
       </div>
       <div class="wrap hero-info">
-        <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Windows alpha <span class="version">2.9.0</span></p>
+        <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Free alpha <span class="version">2.9.0</span></p>
         <h1 id="game-name">Periapsis <b>II</b></h1>
         <p class="tag">Three pilots. One distress call.</p>
         <p class="intro">Earth’s orbital guns have gone silent. Take the controls of Kestrel and fly with Echo and Nova in this single-player arcade space shooter.</p>
         <div class="actions">
-          <a class="btn primary" href="#download"><svg class="icon" aria-hidden="true"><use href="#windows"/></svg>Download alpha</a>
-          <a class="btn secondary film-link" href="assets/campaign.mp4" data-name="The Extinction Protocol · Trailer"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Watch trailer</a>
+          <a class="btn primary" href="play/"><svg class="icon" aria-hidden="true"><use href="#browser"/></svg>Play in Browser</a>
+          <a class="btn secondary" href="#download"><svg class="icon" aria-hidden="true"><use href="#windows"/></svg>Windows download</a>
         </div>
-        <p class="platform">Free <span></span>Windows x64 <span></span>Offline play</p>
+        <p class="platform"><a class="film-link" href="assets/campaign.mp4" data-name="The Extinction Protocol · Trailer"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Watch trailer</a><span></span>Desktop WebGL 2<span></span>Windows x64</p>
       </div>
       <div class="wrap hero-foot">
         <a href="#gameplay" class="explore"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>Explore</a>
@@ -184,7 +185,8 @@
         <p>Start with <strong>Flight School</strong> on the main menu. Seven optional drills let you practice speed control, targeting, lasers and torpedoes before you take over Vigil’s turret.</p>
         <p>Try <strong>Cadet</strong> for your first sortie. Your fighter cruises automatically. Hold pursuit to follow a target. Watch for cyan markers. Friendly fire is on.</p>
         <p>Open <strong>Fleet Command</strong> to slow the battle. Pick a ship and press Enter or squeeze the trigger to take control. Your previous ship keeps fighting.</p>
-        <p>For a T.Flight HOTAS X or a separate USB throttle, open <strong>Settings → Stick &amp; throttle</strong> to calibrate the lever.</p>
+        <p>In the browser, press <strong>P</strong> to pause or resume and <strong>G</strong> for fullscreen. Click the cockpit to regain mouse control.</p>
+        <p>On Windows, open <strong>Settings → Stick &amp; throttle</strong> to calibrate a T.Flight HOTAS X or separate USB throttle.</p>
       </div>
       <div class="bindings">
         <table>
@@ -193,12 +195,12 @@
             <tr><th scope="row">Steer</th><td>Mouse or arrows</td><td>Stick</td></tr>
             <tr><th scope="row">Boost / brake</th><td>W / S</td><td>Throttle</td></tr>
             <tr><th scope="row">Fire</th><td>Left click or Space</td><td>Button 1</td></tr>
-            <tr><th scope="row">Torpedo</th><td>Right click or Ctrl</td><td>Button 2</td></tr>
-            <tr><th scope="row">Cycle target</th><td>T or Tab</td><td>Button 3</td></tr>
+            <tr><th scope="row">Torpedo</th><td>Right click or C in browser, Ctrl on Windows</td><td>Button 2</td></tr>
+            <tr><th scope="row">Cycle target</th><td>T</td><td>Button 3</td></tr>
             <tr><th scope="row">Priority target</th><td>R</td><td>Button 4</td></tr>
             <tr><th scope="row">Pursuit</th><td>Hold F</td><td>Hold 5</td></tr>
             <tr><th scope="row">Fleet Command</th><td>M</td><td>Hold 7</td></tr>
-            <tr><th scope="row">Pause</th><td>Esc or P</td><td>Tap 7</td></tr>
+            <tr><th scope="row">Pause</th><td>P</td><td>Tap 7</td></tr>
             <tr><th scope="row">Skip story scene</th><td>Enter</td><td>Button 2</td></tr>
           </tbody>
         </table>
@@ -210,13 +212,15 @@
         <div>
           <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Alpha 2.9.0</p>
           <h2 id="download-heading">Get Periapsis II</h2>
-          <p>Free for 64-bit Windows PCs with a Vulkan-capable graphics card. Single-player and offline. No sign-in required.</p>
-          <p>Choose the installer for a Start menu shortcut or the ZIP for a portable copy. The game contains fast motion and bright flashes.</p>
+          <p>Play all seven chapters free. No sign-in required. The game contains fast motion and bright flashes.</p>
+          <p><strong>In your browser</strong>, use a desktop with WebGL 2, a keyboard and a mouse. Saves stay in this browser, separate from your Windows progress.</p>
+          <p><strong>For offline play</strong>, use a 64-bit Windows PC with Vulkan graphics. Choose the installer for a Start menu shortcut or the ZIP for a portable copy.</p>
           <p>This is a work in progress. <a href="https://github.com/spacesnotabs/periapsis-alpha/issues">Report a bug or suggest a change on GitHub</a>.</p>
         </div>
         <div class="packages">
+          <a class="btn primary" href="play/"><svg class="icon" aria-hidden="true"><use href="#browser"/></svg>Play in Browser <span>~117 MiB</span></a>
           <p class="notice"><strong>Unsigned alpha.</strong> Windows may show an unknown publisher warning. You can compare the file’s SHA-256 hash with the <a href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.9.0/SHA256SUMS.txt">published checksums</a> before opening it.</p>
-          <a class="btn primary" href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.9.0/Periapsis-Alpha-2.9.0-Setup.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download Windows installer <span>.EXE</span></a>
+          <a class="btn secondary" href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.9.0/Periapsis-Alpha-2.9.0-Setup.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download Windows installer <span>.EXE</span></a>
           <a class="btn secondary" href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.9.0/Periapsis-Alpha-2.9.0-Windows.zip"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download portable build <span>.ZIP</span></a>
           <p class="note">Extract the entire ZIP before opening <strong>Skyfall.exe</strong>. Keep <strong>Skyfall.pck</strong> in the same folder as the executable.</p>
         </div>

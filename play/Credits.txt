@@ -1,0 +1,83 @@
+PERIAPSIS II   /   THE EXTINCTION PROTOCOL
+Alpha 2.9.0   /   Credits and licenses
+
+ART AND SOUND
+
+The cockpit, spacecraft, planetary meshes and effects models were built in
+Blender for Periapsis. The menu and flight scores and the sound effects were
+composed and synthesized for the game. Breach Run features the Leviathan,
+its working flight deck, launch core and broken hull sections. The carrier
+sequence has its own score, flight cues and a synthesized hull tear.
+Fleet Command adds the Blender-built Bastion turret and three original
+synthesized effects for opening the map, changing stations and firing.
+Alpha 2.7 adds the Mantle, Reliquary, Spindle, Sickle and Picket classes.
+These distant fleet models were built in Blender for this game.
+Alpha 2.8 adds the Blender-built Helios defense stations, Harrow siege ships,
+escape capsules and fractured hull sections. Operation Blackout features
+the original score Light the Meridian and a synchronized orbital grid cue.
+
+The original 238 radio lines are AI-generated speech made with OpenAI's
+gpt-4o-mini-tts model. Each performance was directed for the situation,
+then trimmed, levelled and processed for the game's radio mix. Version
+2.1 shortens speech pauses and adjusts delivery speed by situation while
+preserving the original pitch. Version 2.2 prioritizes urgent takes in
+combat and lowers music during warnings.
+
+Control   Marin          Echo       Cedar         Nova      Coral
+Reyes     Onyx           Ground     Ballad        Computer  Sage
+
+Alpha 2.9 adds 54 AI-generated campaign radio lines rendered locally
+with Kokoro v1.0 and kokoro-onnx, then processed for the radio mix.
+Kestrel, Meridian, the engineer, Fleet Control, Resolute, Atlantic Control
+and the repair crews use these recordings.
+
+The game plays these clips locally and makes no speech service requests.
+
+EARTH AND MOON
+
+Solar System Scope (INOVE) created the Earth Day Map, Earth Night Map,
+Earth Clouds and Moon textures using NASA data, including Blue Marble
+imagery for Earth. The textures are available under Creative Commons
+Attribution 4.0 International (CC BY 4.0).
+
+Godot converts the maps to game textures. The planetary shader adds
+lighting, adjusts colors, blends day and night, animates clouds and
+renders cloud shadows, ocean reflections and atmospheric glow.
+
+https://www.solarsystemscope.com/textures/
+https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jpg
+https://www.solarsystemscope.com/textures/download/8k_earth_nightmap.jpg
+https://www.solarsystemscope.com/textures/download/8k_earth_clouds.jpg
+https://www.solarsystemscope.com/textures/download/2k_moon.jpg
+
+The shoreline layer is made with Natural Earth. The 1:10 million land
+and lake polygons are public domain. A 16384 by 8192 grid records the
+fraction of land in each cell for the planetary shader.
+https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/
+https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/
+https://www.naturalearthdata.com/about/terms-of-use/
+
+https://creativecommons.org/licenses/by/4.0/
+Licenses/CC-BY-4.0.txt
+
+TYPEFACES
+
+All three families use the SIL Open Font License 1.1. Each file below
+contains the original copyright notice and license.
+
+Orbitron         The Orbitron Project Authors       Licenses/orbitron-OFL.txt
+Rajdhani         Indian Type Foundry                Licenses/rajdhani-OFL.txt
+Share Tech Mono  Carrois Type Design                Licenses/sharetechmono-OFL.txt
+
+ENGINE
+
+Periapsis uses Godot Engine 4.5.1 stable under the MIT License.
+Copyright (c) 2014-present Godot Engine contributors.
+Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+
+Licenses/GODOT_LICENSE.txt     Godot Engine license
+Licenses/AUTHORS.md            Godot Engine contributors
+Licenses/GODOT_COPYRIGHT.txt   Third-party copyright and license notices
+
+https://godotengine.org/license/
+https://github.com/godotengine/godot/tree/4.5.1-stable

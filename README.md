@@ -4,6 +4,12 @@ Atlantic Control goes silent. An evacuation ship calls for help. You, Echo and N
 
 [Watch the campaign trailer](https://spacesnotabs.github.io/periapsis-alpha/assets/campaign.mp4) · [See the opening flight](https://spacesnotabs.github.io/periapsis-alpha/assets/first-light.mp4) · [Explore the game](https://spacesnotabs.github.io/periapsis-alpha/) · [Alpha 2.9.0 release notes](https://github.com/spacesnotabs/periapsis-alpha/releases/tag/v2.9.0)
 
+## Play in your browser
+
+[Play Periapsis II in your browser](https://spacesnotabs.github.io/periapsis-alpha/play/) on a desktop with WebGL 2, a keyboard and a mouse. The first load downloads about 117 MiB. All seven chapters are available without installing anything. Progress stays in your browser, separate from Windows saves.
+
+Choose **Flight School** to learn the controls or press **Enter** twice to launch First Light. Press **P** to pause or resume and **G** for fullscreen. The game contains fast motion and bright flashes.
+
 ## Play on Windows
 
 Periapsis II is a free, single-player arcade space shooter for 64-bit Windows PCs with Vulkan graphics. Play offline with a keyboard and mouse or a joystick. The game contains fast motion and bright flashes.

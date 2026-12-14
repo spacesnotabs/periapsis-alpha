@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Periapsis II - The Extinction Protocol</title>
+  <meta name="description" content="Play Periapsis II free in your desktop browser. Fly seven chapters above Earth with a keyboard and mouse.">
+  <meta property="og:title" content="Play Periapsis II · The Extinction Protocol">
+  <meta property="og:description" content="Fly with Echo and Nova in a free, seven-chapter space shooter. Start in your desktop browser with a keyboard and mouse.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://spacesnotabs.github.io/periapsis-alpha/play/">
+  <meta property="og:image" content="https://spacesnotabs.github.io/periapsis-alpha/assets/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    @font-face { font-family: Orbitron; src: url("Orbitron.ttf"); font-weight: 400 900; font-display: swap }
+    * { box-sizing: border-box }
+    body { margin: 0; overflow: hidden; color: #f3f8ff; background: #020711; font: 16px/1.5 "Segoe UI", sans-serif }
+    canvas { display: block; outline: none; touch-action: none }
+    #boot { position: fixed; inset: 0; display: grid; align-content: center; padding: 6vw; overflow: auto;
+      background: linear-gradient(90deg,#020811e8,#050d1b99 39%,transparent 80%),
+        linear-gradient(0deg,#020811c9,transparent 38%), #030914 url("orbit.webp") 60% center / cover }
+    h1 { font: 900 clamp(26px,4.8vw,106px)/1.1 Orbitron, sans-serif; margin: 0; text-transform: uppercase }
+    b, a { color: #ffb149 }
+    h2, #readout, footer { font: 500 clamp(12px,1vw,20px)/1.5 Consolas, monospace; text-transform: uppercase }
+    h2 { margin: .65em 0 0 .2em; letter-spacing: .3em; color: #a2dfff }
+    section { width: min(40vw,630px); margin-top: min(9vh,90px) }
+    #readout { display: flex; justify-content: space-between; gap: 1rem; letter-spacing: .08em }
+    #meter { margin-top: .8em; background: #afdaff38; height: 4px }
+    #fill { height: 100%; background: #ffb149; transform-origin: left; transform: scaleX(0) }
+    #tip { color: #cbd9e7; max-width: 39ch; margin: 1.5em 0 0 }
+    footer { position: absolute; bottom: 4vh; left: 6vw; display: flex; gap: 1.6em; letter-spacing: .09em }
+    footer a { color: #deefff; text-underline-offset: .3em }
+    button { cursor: pointer; background: #ffb149; color: #081321; border: 0; padding: .55em 1.25em; font: inherit; font-weight: bold; margin-top: 1em }
+    @media (max-aspect-ratio: 1/1) {
+      #boot { align-content: end; padding-bottom: 18vh; background-position: 76% center }
+      section { width: 100%; margin-top: 5vh }
+      h1 { font-size: 8.5vw }
+    }
+    @media (max-height: 380px) { #boot { display: block } footer { position: static; margin-top: 2em } }
+  </style>
+  <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="Periapsis II"></canvas>
+  <main id="boot">
+    <h1>Periapsis <b>II</b></h1>
+    <h2>The Extinction Protocol</h2>
+    <section>
+      <div id="readout"><span id="status" role="status">Preparing flight</span><b id="percent"></b></div>
+      <div id="meter"><div id="fill"></div></div>
+      <p id="tip">Use a keyboard and mouse. Choose Flight School to learn the controls, or press Enter twice to start the campaign. Press P to pause.</p>
+      <noscript>Enable JavaScript to fly.</noscript>
+      <button id="retry" hidden>Try again</button>
+    </section>
+    <footer>
+      <a href="Credits.txt" target="_blank" rel="noopener">Credits</a>
+      <a href="https://spacesnotabs.github.io/periapsis-alpha/#download" target="_blank" rel="noopener">Windows edition</a>
+    </footer>
+  </main>
+  <script src="engine-b89e6d8c86080569.js"></script>
+  <script>
+    const canvas = document.getElementById('canvas');
+    const boot = document.getElementById('boot');
+    const statusText = document.getElementById('status');
+    const percent = document.getElementById('percent');
+    const retry = document.getElementById('retry');
+    canvas.addEventListener('contextmenu', event => event.preventDefault());
+    retry.onclick = () => location.reload();
+
+    function notice(title, detail) {
+      statusText.textContent = title;
+      document.getElementById('tip').textContent = detail;
+      document.getElementById('meter').hidden = true;
+      percent.textContent = '';
+      retry.hidden = false;
+      boot.style.display = '';
+    }
+
+    async function start() {
+      if (location.protocol === 'file:') {
+        notice('Local server required', 'Run python scripts/serve_web.py --open from the project folder.');
+        return;
+      }
+      if (!window.DecompressionStream || !window.crypto?.subtle) {
+        notice('Browser update needed', 'Use a current desktop browser with WebGL 2 and HTTPS to play.');
+        return;
+      }
+      const missing = Engine.getMissingFeatures({ threads: false });
+      if (missing.length) {
+        notice('Browser check failed', 'Unavailable features — ' + missing.join(', ') + '. Check graphics acceleration or try another browser.');
+        return;
+      }
+      const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":282672344,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+      await engine.startGame({
+        canvas,
+        onProgress(current, total) {
+          if (!total || !retry.hidden) return;
+          const progress = Math.min(1, current / total);
+          statusText.textContent = progress < 1 ? 'Loading flight data' : 'Starting simulator';
+          percent.textContent = Math.floor(progress * 100) + '%';
+          document.getElementById('fill').style.transform = 'scaleX(' + progress + ')';
+        },
+        onExit(code) {
+          notice(code ? 'Flight interrupted' : 'Flight ended', 'Reload to return to the main menu.');
+        }
+      });
+      if (retry.hidden) {
+        boot.style.display = 'none';
+        canvas.focus();
+      }
+    }
+    start().catch(error => {
+      console.error(error);
+      notice('Unable to launch', 'Check your connection and try again. ' + String(error));
+    });
+  </script>
+</body>
+</html>
