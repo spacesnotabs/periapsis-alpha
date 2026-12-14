@@ -77,11 +77,14 @@
   if (typeof cinema.showModal === 'function') {
     const title = document.querySelector('#film-title');
     const direct = cinema.querySelector('#direct');
+    const posters = new Map([...document.querySelectorAll('.film')].map(link =>
+      [link.href, link.querySelector('img').src]));
     for (const link of document.querySelectorAll('.film-link')) {
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         title.textContent = link.dataset.name;
+        if (posters.has(link.href)) player.poster = posters.get(link.href);
         direct.href = player.src = link.href;
         cinema.showModal();
         updateFlyby();
@@ -98,6 +101,7 @@
     cinema.addEventListener('close', () => {
       player.pause();
       player.removeAttribute('src');
+      player.removeAttribute('poster');
       player.load();
       updateFlyby();
     });

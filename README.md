@@ -1,12 +1,25 @@
-# Periapsis II · Windows Alpha 2.8.0
+# Periapsis II · The Extinction Protocol
 
-Defend Earth in a single-player cockpit shooter. Fly the seven-chapter campaign, choose a single mission or explore Earth in Free Flight.
+Atlantic Control goes silent. An evacuation ship calls for help. You, Echo and Nova are the only pilots in range.
 
-[Visit the game site and watch gameplay](https://spacesnotabs.github.io/periapsis-alpha/) · [Windows downloads](https://github.com/spacesnotabs/periapsis-alpha/releases/tag/v2.8.0) · [Share feedback](https://github.com/spacesnotabs/periapsis-alpha/issues)
+[Watch the campaign trailer](https://spacesnotabs.github.io/periapsis-alpha/assets/campaign.mp4) · [See the opening flight](https://spacesnotabs.github.io/periapsis-alpha/assets/first-light.mp4) · [Explore the game](https://spacesnotabs.github.io/periapsis-alpha/) · [Alpha 2.9.0 release notes](https://github.com/spacesnotabs/periapsis-alpha/releases/tag/v2.9.0)
 
-For the installer, choose **Periapsis-Alpha-2.8.0-Setup.exe**. For the portable edition, choose **Periapsis-Alpha-2.8.0-Windows.zip**, extract the entire ZIP and open **Skyfall.exe**. Keep **Skyfall.pck** in the same folder as the executable. GitHub’s automatic source archives contain the website. The game is in the two named Windows downloads.
+## Play on Windows
 
-This alpha is unsigned. Windows may display an unknown publisher warning. The release includes SHA-256 checksums. Look in **Start Here.txt** for controls and **Credits.txt** and **Licenses/** for attributions. Playing requires a 64-bit Windows PC with Vulkan graphics. The game has fast motion and bright flashes.
+Periapsis II is a free, single-player arcade space shooter for 64-bit Windows PCs with Vulkan graphics. Play offline with a keyboard and mouse or a joystick. The game contains fast motion and bright flashes.
+
+- [Download the Windows installer](https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.9.0/Periapsis-Alpha-2.9.0-Setup.exe) for a Start menu shortcut.
+- [Download the portable ZIP](https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.9.0/Periapsis-Alpha-2.9.0-Windows.zip) to play without installing. Extract the entire archive and open **Skyfall.exe**. Keep **Skyfall.pck** beside it.
+
+This alpha is unsigned. Windows may show an unknown publisher warning. The release includes [SHA-256 checksums](https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.9.0/SHA256SUMS.txt). GitHub’s automatic source archives contain the website.
+
+## The campaign
+
+Choose **Start Campaign** to fly [seven connected chapters](https://spacesnotabs.github.io/periapsis-alpha/#campaign). Rescue Meridian’s engineers, open a path for Earth’s fleet and follow the first scouts into Leviathan. Press **Enter** or joystick **button 2** to skip a story scene.
+
+**Returning pilots** can choose **Continue Campaign** to resume an existing checkpoint. To see the story from the beginning, choose **Restart Campaign** in that briefing, then **Go to First Light**. Launching First Light replaces the campaign checkpoint for the current difficulty. Your records, other difficulties and Mission Select saves stay intact.
+
+**Mission Select** lets you replay individual chapters. **Free Flight** lets you explore Earth at your own pace.
 
 ## First flight
 
@@ -14,10 +27,12 @@ Choose **Flight School** on the main menu for seven optional drills. Practice th
 
 Start the campaign on Cadet. Hold **F** for pursuit and use **R** to select a priority target. Press **M** for Fleet Command, select an ally and press **Enter** to take over. With a joystick, hold button 7, choose with the stick and confirm with the trigger.
 
-## New mission · Operation Blackout
+## Operation Blackout
 
-[Chapter six](https://spacesnotabs.github.io/periapsis-alpha/#mission-6) takes place on the night side of Earth between Operation Skyfall and Breach Run. Protect at least two of the three repair crews until the orbital grid fires. Vigil can cover two bombers at once. Fly Echo within 950 m of a repair crew to restore its ship.
+In [chapter six](https://spacesnotabs.github.io/periapsis-alpha/#mission-6), only the orbital guns can pierce the siege ships’ armor. Use **R** or **button 4** to pick a bomber. Keep at least two repair crews alive. Once two guns link up, **release fire and press it again** to order the strike. Use **Space**, the left mouse button or joystick **button 1**.
 
 ## Playtest feedback
 
-Please include your chapter, difficulty, control method, what happened and what you expected. GitHub issues are public, so leave out private information. Playing offline requires no account.
+[Send a flight report or report a bug](https://github.com/spacesnotabs/periapsis-alpha/issues). Include your chapter, difficulty, controls, what happened and what you expected. GitHub issues are public, so leave out private information.
+
+The radio voices are AI-generated with OpenAI and Kokoro. The game includes **Start Here.txt** for controls and **Credits.txt** and **Licenses/** for attributions.

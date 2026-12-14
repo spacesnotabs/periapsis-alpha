@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060c15">
-  <title>Periapsis II — Free space shooter for Windows</title>
-  <meta name="description" content="Defend Earth from the cockpit in Periapsis II, a single-player arcade space shooter. Watch gameplay and download the free Windows alpha.">
+  <title>Periapsis II · The Extinction Protocol — Free Windows space shooter</title>
+  <meta name="description" content="Fly with Echo and Nova in The Extinction Protocol, a seven-chapter campaign above Earth. Watch the Periapsis II trailer and download the free Windows alpha.">
   <link rel="canonical" href="https://spacesnotabs.github.io/periapsis-alpha/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Periapsis II | Defend Earth from orbit">
-  <meta property="og:description" content="Fly seven missions over Earth, including Operation Blackout. Play the free Windows alpha.">
+  <meta property="og:title" content="Periapsis II · The Extinction Protocol">
+  <meta property="og:description" content="Three pilots answer a distress call over the Atlantic. Fly the seven-chapter campaign in this free single-player space shooter for Windows.">
   <meta property="og:image" content="https://spacesnotabs.github.io/periapsis-alpha/assets/preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -19,8 +19,8 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/orbit.webp" as="image" fetchpriority="high">
   <link rel="preload" href="assets/Orbitron.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2.9.0">
+  <script src="site.js?v=2.9.0" defer></script>
 </head>
 <body id="top">
   <a href="#main" class="skip">Skip to game</a>
@@ -63,13 +63,13 @@
         <video id="flyby" class="orbit" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/orbit.mp4"></video>
       </div>
       <div class="wrap hero-info">
-        <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Windows alpha <span class="version">2.8.0</span></p>
+        <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Windows alpha <span class="version">2.9.0</span></p>
         <h1 id="game-name">Periapsis <b>II</b></h1>
-        <p class="tag">Defend Earth from orbit.</p>
-        <p class="intro">Fly a fighter, jump into a cruiser turret and take the battle inside an alien carrier in this single-player arcade space shooter.</p>
+        <p class="tag">Three pilots. One distress call.</p>
+        <p class="intro">Earth’s orbital guns have gone silent. Take the controls of Kestrel and fly with Echo and Nova in this single-player arcade space shooter.</p>
         <div class="actions">
           <a class="btn primary" href="#download"><svg class="icon" aria-hidden="true"><use href="#windows"/></svg>Download alpha</a>
-          <a class="btn secondary film-link" href="assets/blackout.mp4" data-name="Operation Blackout"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Watch gameplay</a>
+          <a class="btn secondary film-link" href="assets/campaign.mp4" data-name="The Extinction Protocol · Trailer"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Watch trailer</a>
         </div>
         <p class="platform">Free <span></span>Windows x64 <span></span>Offline play</p>
       </div>
@@ -83,10 +83,34 @@
     </section>
 
     <section id="gameplay" class="wrap section" aria-labelledby="clips-heading">
-      <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Gameplay</p>
-      <h2 id="clips-heading">From the cockpit</h2>
+      <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Gameplay <span class="version">Alpha 2.9</span></p>
+      <div class="feature-heading">
+        <h2 id="clips-heading">The Extinction Protocol</h2>
+        <a class="release-link" href="https://github.com/spacesnotabs/periapsis-alpha/releases/tag/v2.9.0">Read the release notes <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="films featured">
+        <a class="film film-link" href="assets/campaign.mp4" data-name="The Extinction Protocol · Trailer" aria-label="Play campaign trailer, 56 seconds">
+          <div class="thumbnail">
+            <img width="960" height="540" src="assets/campaign.jpg" loading="lazy" alt="">
+            <span class="play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+            <time datetime="PT56S">00:56</time>
+          </div>
+          <h3>Campaign trailer</h3>
+          <p>See how a three-fighter patrol turns into a battle for Earth.</p>
+        </a>
+        <a class="film film-link" href="assets/first-light.mp4" data-name="First Light · Campaign opening" aria-label="Play First Light, the campaign opening, 42 seconds">
+          <div class="thumbnail">
+            <img width="960" height="540" src="assets/first-light.jpg" loading="lazy" alt="">
+            <span class="play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+            <time datetime="PT42S">00:42</time>
+          </div>
+          <h3>First Light</h3>
+          <p>Hear Meridian’s call and watch the opening fight from Kestrel’s cockpit.</p>
+        </a>
+      </div>
+      <p class="archive-heading">Earlier versions</p>
       <div class="films">
-        <a class="film film-link" href="assets/blackout.mp4" data-name="Operation Blackout" aria-label="Play Operation Blackout, 36 seconds">
+        <a class="film film-link" href="assets/blackout.mp4" data-name="Operation Blackout · Alpha 2.8" aria-label="Play Operation Blackout from Alpha 2.8, 36 seconds">
           <div class="thumbnail">
             <img width="960" height="540" src="assets/blackout.jpg" loading="lazy" alt="A battle over the night side of Earth.">
             <span class="play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
@@ -95,7 +119,7 @@
           <h3>Operation Blackout <small>2.8</small></h3>
           <p>Fight through a night raid to keep Earth’s orbital grid online.</p>
         </a>
-        <a class="film film-link" href="assets/alpha.mp4" data-name="Alpha flight" aria-label="Play Alpha flight, 32 seconds">
+        <a class="film film-link" href="assets/alpha.mp4" data-name="Alpha flight · Alpha 2.7" aria-label="Play Alpha flight from Alpha 2.7, 32 seconds">
           <div class="thumbnail">
             <img width="960" height="540" src="assets/alpha.jpg" loading="lazy" alt="The opening battle of the campaign.">
             <span class="play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
@@ -104,7 +128,7 @@
           <h3>Alpha flight <small>2.7</small></h3>
           <p>Meet the first wave, watch the next one arrive and jump into a cruiser turret.</p>
         </a>
-        <a class="film film-link" href="assets/fleet.mp4" data-name="Fleet Command" aria-label="Play Fleet Command, 39 seconds">
+        <a class="film film-link" href="assets/fleet.mp4" data-name="Fleet Command · Alpha 2.6" aria-label="Play Fleet Command from Alpha 2.6, 39 seconds">
           <div class="thumbnail">
             <img width="960" height="540" src="assets/bastion.webp" loading="lazy" alt="Twin plasma bursts from the Bastion turret streak toward the Censer.">
             <span class="play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
@@ -113,7 +137,7 @@
           <h3>Fleet Command <small>2.6</small></h3>
           <p>Jump from Kestrel to Vigil’s turret, then catch the next salvo in Echo.</p>
         </a>
-        <a class="film film-link" href="assets/leviathan.mp4" data-name="Inside Leviathan" aria-label="Play Inside Leviathan, 1 minute and 1 second">
+        <a class="film film-link" href="assets/leviathan.mp4" data-name="Inside Leviathan · Alpha 2.5" aria-label="Play Inside Leviathan from Alpha 2.5, 1 minute and 1 second">
           <div class="thumbnail">
             <img width="960" height="540" src="assets/leviathan.webp" loading="lazy" alt="The long armored hull and glowing engines of the Leviathan carrier.">
             <span class="play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
@@ -123,26 +147,33 @@
           <p>Slip through the hangar doors of an 18 km carrier and race the blast back out.</p>
         </a>
       </div>
-      <p class="note">Scripted gameplay captured in-game. The radio voices are AI-generated.</p>
+      <p class="note">Captured in-game with scripted flights. Radio voices are AI-generated with OpenAI and Kokoro.</p>
     </section>
 
     <section id="campaign" aria-labelledby="campaign-heading" class="section band">
       <div class="wrap">
         <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Campaign</p>
         <h2 id="campaign-heading">Seven missions over Earth</h2>
-        <p class="campaign-intro">Choose <strong>Start Campaign</strong> to fly from First Light through Breach Run, or jump to any chapter with <strong>Mission Select</strong>.</p>
+        <p class="campaign-intro">Choose <strong>Start Campaign</strong> to follow Meridian’s crew from the first distress call to the attack on Leviathan. New radio exchanges and skippable scenes connect all seven chapters.</p>
         <div class="missions">
           <div id="mission-list" aria-label="Select a mission" hidden></div>
           <div class="mission-panels">
-            <article id="mission-1"><img width="1152" height="720" src="assets/mission-1.webp" loading="lazy" alt="A pair of Earth fighters closing on red Talon scouts."><div><h3>First Light</h3><p>Alien scouts have broken through. Intercept the first waves with Echo and Nova before they reach the cities below.</p></div></article>
-            <article id="mission-2"><img width="1152" height="720" src="assets/mission-2.webp" loading="lazy" alt="A blue transport under fighter escort."><div><h3>Lifeline</h3><p>The last evacuees are aboard the Meridian. Keep bombers off the transport until it can jump to safety.</p></div></article>
-            <article id="mission-3"><img width="1152" height="720" src="assets/mission-3.webp" loading="lazy" alt="Two Sentinel frigates guarding a field of magenta mines."><div><h3>Siegebreaker</h3><p>Thread the minefield and break the frigate blockade. Watch for the magenta pulse of a void mine.</p></div></article>
-            <article id="mission-4"><img width="1152" height="720" src="assets/mission-4.webp" loading="lazy" alt="The Crown and its escort high over Earth."><div><h3>Fall of the Crown</h3><p>Cut through the royal guard and bring down the Crown. When its shield drops, go for the glowing reactor.</p></div></article>
-            <article id="mission-5"><img width="1152" height="720" src="assets/mission-5.webp" loading="lazy" alt="The twin launch bays of the Censer."><div><h3>Operation Skyfall</h3><p>The Censer is firing into the atmosphere. Follow the next missile’s path on the tactical map and intercept it before impact.</p></div></article>
-            <article id="mission-6"><img width="1152" height="720" src="assets/night.webp" loading="lazy" alt="The orbital grid above Earth at night."><div><h3>Operation Blackout</h3><p>Protect at least two of the three repair crews until the grid fires. Use Vigil to hit two bombers at once, or fly Echo within 950 m of a crew to repair its ship.</p></div></article>
-            <article id="mission-7"><img width="1152" height="720" src="assets/mission-6.webp" loading="lazy" alt="Rows of alien fighters on the hangar deck."><div><h3>Breach Run</h3><p>Enter Leviathan through recovery bay 03. Dodge departing fighters, destroy the launch core and escape through bay 04.</p></div></article>
+            <article id="mission-1"><img width="1152" height="720" src="assets/atlantic.webp" loading="lazy" alt="Kestrel’s cockpit above the Atlantic as the first scouts break formation."><div><h3>First Light</h3><p>Atlantic Control drops off the radio. Only your patrol can reach Meridian. Intercept the scouts with Echo and Nova before they find the evacuation lane.</p></div></article>
+            <article id="mission-2"><img width="1152" height="720" src="assets/meridian.webp" loading="lazy" alt="Meridian flies past a line of mines above Earth."><div><h3>Lifeline</h3><p>Meridian carries hundreds of families and the engineers who built Earth’s orbital guns. Keep the bombers away until the transport can jump.</p></div></article>
+            <article id="mission-3"><img width="1152" height="720" src="assets/blockade.webp" loading="lazy" alt="Two frigates and a field of glowing mines block the Earth fleet."><div><h3>Siegebreaker</h3><p>Meridian’s last radar sweep shows why the fleet never arrived. Slip through the minefield with Sable and Ion and destroy the frigates powering it.</p></div></article>
+            <article id="mission-4"><img width="1152" height="720" src="assets/crown.webp" loading="lazy" alt="Kestrel targets one of the Crown’s two shield relays."><div><h3>Fall of the Crown</h3><p>The cruisers are through. As they draw off the escorts, take out both shield relays on the alien command ship. Then hit the exposed reactor.</p></div></article>
+            <article id="mission-5"><img width="1152" height="720" src="assets/censer.webp" loading="lazy" alt="Missiles streak from Censer’s open launch bays toward Earth."><div><h3>Operation Skyfall</h3><p>The Crown’s last order sends missiles toward Earth’s cities. Intercept them while the fleet breaks Censer’s shield, then destroy both launch bays and the core.</p></div></article>
+            <article id="mission-6"><img width="1152" height="720" src="assets/grid.webp" loading="lazy" alt="The orbital grid lights up the night sky above the Great Lakes."><div><h3>Operation Blackout</h3><p>Only the orbital guns can pierce the siege ships. Shoot down bombers to protect at least two of Meridian’s repair crews. When two guns link up, <strong>release fire and press it again</strong> to order the strike.</p></div></article>
+            <article id="mission-7"><img width="1152" height="720" src="assets/bay-03.webp" loading="lazy" alt="A fighter follows the returning scouts through Leviathan’s bay 03."><div><h3>Breach Run</h3><p>Echo recognizes the door you saw over the Atlantic. Follow the scouts into Leviathan’s bay 03 with Echo and Nova. Destroy the launch core and race out through bay 04.</p></div></article>
           </div>
         </div>
+        <aside class="returning" aria-labelledby="returning-heading">
+          <h3 id="returning-heading">Returning pilots</h3>
+          <div>
+            <p>Choose <strong>Continue Campaign</strong> to resume your checkpoint. To see the new opening, choose <strong>Restart Campaign</strong> in the briefing, then <strong>Go to First Light</strong>.</p>
+            <p>Your current checkpoint changes only when you launch First Light. Other difficulties and <strong>Mission Select</strong> keep separate saves. Use Mission Select to replay just one chapter.</p>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -168,6 +199,7 @@
             <tr><th scope="row">Pursuit</th><td>Hold F</td><td>Hold 5</td></tr>
             <tr><th scope="row">Fleet Command</th><td>M</td><td>Hold 7</td></tr>
             <tr><th scope="row">Pause</th><td>Esc or P</td><td>Tap 7</td></tr>
+            <tr><th scope="row">Skip story scene</th><td>Enter</td><td>Button 2</td></tr>
           </tbody>
         </table>
       </div>
@@ -176,16 +208,16 @@
     <section id="download" class="section band" aria-labelledby="download-heading">
       <div class="wrap release">
         <div>
-          <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Alpha 2.8.0</p>
+          <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Alpha 2.9.0</p>
           <h2 id="download-heading">Get Periapsis II</h2>
           <p>Free for 64-bit Windows PCs with a Vulkan-capable graphics card. Single-player and offline. No sign-in required.</p>
           <p>Choose the installer for a Start menu shortcut or the ZIP for a portable copy. The game contains fast motion and bright flashes.</p>
           <p>This is a work in progress. <a href="https://github.com/spacesnotabs/periapsis-alpha/issues">Report a bug or suggest a change on GitHub</a>.</p>
         </div>
         <div class="packages">
-          <p class="notice"><strong>Unsigned alpha.</strong> Windows may show an unknown publisher warning. You can compare the file’s SHA-256 hash with the <a href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.8.0/SHA256SUMS.txt">published checksums</a> before opening it.</p>
-          <a class="btn primary" href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.8.0/Periapsis-Alpha-2.8.0-Setup.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download Windows installer <span>.EXE</span></a>
-          <a class="btn secondary" href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.8.0/Periapsis-Alpha-2.8.0-Windows.zip"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download portable build <span>.ZIP</span></a>
+          <p class="notice"><strong>Unsigned alpha.</strong> Windows may show an unknown publisher warning. You can compare the file’s SHA-256 hash with the <a href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.9.0/SHA256SUMS.txt">published checksums</a> before opening it.</p>
+          <a class="btn primary" href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.9.0/Periapsis-Alpha-2.9.0-Setup.exe"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download Windows installer <span>.EXE</span></a>
+          <a class="btn secondary" href="https://github.com/spacesnotabs/periapsis-alpha/releases/download/v2.9.0/Periapsis-Alpha-2.9.0-Windows.zip"><svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download portable build <span>.ZIP</span></a>
           <p class="note">Extract the entire ZIP before opening <strong>Skyfall.exe</strong>. Keep <strong>Skyfall.pck</strong> in the same folder as the executable.</p>
         </div>
       </div>
@@ -195,12 +227,12 @@
   <footer class="wrap">
     <div class="footer-row">
       <a href="#top" class="brand" aria-label="Back to top"><svg aria-hidden="true"><use href="#crest"/></svg>Periapsis <b>II</b></a>
-      <a href="https://github.com/spacesnotabs/periapsis-alpha/releases/tag/v2.8.0">Release notes <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <a href="https://github.com/spacesnotabs/periapsis-alpha/releases/tag/v2.9.0">Release notes <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
       <a href="https://github.com/spacesnotabs/periapsis-alpha/issues">Feedback <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
     </div>
     <details>
       <summary>Credits and licenses</summary>
-      <p>Created with <a href="https://godotengine.org/license/">Godot Engine</a> and Blender. The radio performances are AI-generated speech made with OpenAI. The opening flyby and mission images use in-game models and shaders.</p>
+      <p>Created with <a href="https://godotengine.org/license/">Godot Engine</a> and Blender. The radio voices are AI-generated with OpenAI and Kokoro. The opening flyby and mission images use in-game models and shaders.</p>
       <p>Earth and Moon textures by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope (INOVE)</a> using NASA data, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Modified with color adjustments, cloud shadows, day and night blending and atmospheric lighting. Shorelines from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>
       <p>Fonts under the SIL Open Font License 1.1 — <a href="assets/orbitron-OFL.txt">Orbitron</a>, <a href="assets/rajdhani-OFL.txt">Rajdhani</a> and <a href="assets/sharetechmono-OFL.txt">Share Tech Mono</a>.</p>
     </details>
@@ -209,7 +241,7 @@
   <dialog id="cinema" aria-labelledby="film-title">
     <div class="cinema-bar"><h2 id="film-title">Gameplay</h2><button aria-label="Close video" autofocus><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
     <video id="player" controls playsinline preload="none"></video>
-    <div class="film-footer"><span>Scripted gameplay</span><a id="direct" href="assets/blackout.mp4">Open MP4 directly</a></div>
+    <div class="film-footer"><span>Scripted gameplay</span><a id="direct" href="assets/campaign.mp4">Open MP4 directly</a></div>
   </dialog>
 </body>
 </html>
